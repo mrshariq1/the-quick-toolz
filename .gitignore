@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.npm
+
+# Build Outputs
+dist/
+build/
+.output/
+.vercel
+
+# Environment Files (Crucial for Secret Security)
+.env
+.env.local
+.env.production
+.env.development
+!.env.example
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,15 @@
+# robots.txt for TheQuickToolz
+User-agent: *
+Allow: /
+
+# Google AdSense Crawlers
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+Sitemap: https://thequicktoolz.com/sitemap.xml

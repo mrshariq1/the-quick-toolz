@@ -1,0 +1,6 @@
+{
+  "name": "The Quick Toolz - Free Online Tools",
+  "description": "Free online tools: image enhancer, compressor, resizer, PDF merge, converters, calculators, and AI utilities with full responsive support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "The Quick Toolz - Free Online Tools",
+  "short_name": "QuickToolz",
+  "description": "Free online tools: image enhancer, compressor, resizer, PDF merge, converters, calculators, and AI utilities.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070605",
+  "theme_color": "#ff5a1f",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "40x40",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

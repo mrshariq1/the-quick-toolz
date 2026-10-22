@@ -1,0 +1,12 @@
+name = "quicktoolz-backend"
+main = "worker.ts"
+compatibility_date = "2024-04-01"
+
+[vars]
+GOOGLE_CLIENT_ID = "602843240218-555k1r9as1p4b55loeootccphnsejjmd.apps.googleusercontent.com"
+ADMIN_EMAIL = "princegamer14140@gmail.com"
+CLOUDFLARE_ACCOUNT_ID = "d2265a021e6cb2137c334222fd7a40fa"
+
+# AI Binding (Recommended on Cloudflare Workers)
+[ai]
+binding = "AI"
