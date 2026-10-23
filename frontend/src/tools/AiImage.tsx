@@ -46,7 +46,9 @@ export function AiImage() {
 
     try {
       const fullPrompt = `${prompt.trim()}${selectedStyleObj.suffix}`;
-      const data = await post("/generate-image", {
+      
+      // FIXED: Added /api/ before generate-image to match backend route
+      const data = await post("/api/generate-image", {
         prompt: fullPrompt,
         model: "@cf/black-forest-labs/flux-1-schnell",
       });
