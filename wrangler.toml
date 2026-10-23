@@ -1,8 +1,6 @@
-name = "the-quick-toolz"
+name = "thequicktoolz-backend"
+main = "backend/src/index.js"
 compatibility_date = "2026-03-01"
-
-[site]
-bucket = "./frontend/dist"
 
 [vars]
 NODE_VERSION = "20.11.0"
