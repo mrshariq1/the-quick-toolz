@@ -1,8 +1,12 @@
-export const API = import.meta.env.VITE_API_URL || "/api";
+// API base URL is taken from Vite environment variables
+export const API = import.meta.env.VITE_API_URL || "";
 
 async function request(path: string, opts?: RequestInit) {
   let res: Response;
-  const fullUrl = path.startsWith("http") ? path : `${API}${path.startsWith("/") ? "" : "/"}${path}`;
+  
+  // Construct full URL safely
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  const fullUrl = path.startsWith("http") ? path : `${API}${cleanPath}`;
 
   // Attach token from storage if available
   const authRaw = localStorage.getItem("tqt_user");
@@ -20,6 +24,7 @@ async function request(path: string, opts?: RequestInit) {
     "Content-Type": "application/json",
     ...(opts?.headers as Record<string, string> || {}),
   };
+  
   if (token && !headers["Authorization"]) {
     headers["Authorization"] = `Bearer ${token}`;
   }
@@ -49,10 +54,9 @@ export const post = (path: string, body: unknown) =>
   });
 
 /**
- * Sends Google OAuth credential (JWT ID token) to Cloudflare Workers or backend server
- * for cryptographically secure server-side validation.
+ * Sends Google OAuth credential to Cloudflare Workers.
  */
 export async function verifyGoogleTokenWithBackend(credential: string) {
-  return post("/auth/google", { credential });
+  // Note: Path explicitly includes /api to match backend route
+  return post("/api/auth/google", { credential });
 }
-
