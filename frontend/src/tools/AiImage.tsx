@@ -46,7 +46,7 @@ export function AiImage() {
 
     try {
       const fullPrompt = `${prompt.trim()}${selectedStyleObj.suffix}`;
-      const data = await post("/ai/image", {
+      const data = await post("/generate-image", {
         prompt: fullPrompt,
         model: "@cf/black-forest-labs/flux-1-schnell",
       });

@@ -2,9 +2,9 @@
  * Cloudflare Worker Backend for "The Quick Toolz"
  * Features:
  *  1. Google OAuth Token Verification (/api/auth/google)
- *  2. Cloudflare Workers AI FLUX Image Generation (/api/generate/image)
- *  3. Admin Access Role Control (Restricted to princegamer14140@gmail.com)
- *  4. CORS Preflight & Error Shielding
+ *  2. Cloudflare Workers AI FLUX Image Generation (/api/generate-image)
+ *  3. Admin Access Role Control
+ *  4. CORS Preflight & Error Shielding with Headers on ALL responses
  */
 
 export interface Env {
@@ -35,7 +35,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    // 1. Handle CORS Preflight
+    // 1. Handle CORS Preflight at the very beginning
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
@@ -52,7 +52,7 @@ export default {
       }
 
       // 3. Google OAuth Token Verification Endpoint
-      if (url.pathname === "/api/auth/google" && request.method === "POST") {
+      if ((url.pathname === "/api/auth/google" || url.pathname === "/auth/google") && request.method === "POST") {
         const body: any = await request.json().catch(() => ({}));
         const credential = body.credential || body.token;
 
@@ -60,7 +60,6 @@ export default {
           return json({ error: "Missing credential token" }, 400);
         }
 
-        // Verify with Google tokeninfo
         const googleRes = await fetch(
           `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
         );
@@ -74,7 +73,6 @@ export default {
           env.GOOGLE_CLIENT_ID ||
           "602843240218-555k1r9as1p4b55loeootccphnsejjmd.apps.googleusercontent.com";
 
-        // Audience verification
         if (expectedClientId && payload.aud !== expectedClientId) {
           return json({ error: "Google token audience mismatch" }, 401);
         }
@@ -97,8 +95,17 @@ export default {
         });
       }
 
-      // 4. Cloudflare Workers AI Image Generator Endpoint
-      if (url.pathname === "/api/generate/image" && request.method === "POST") {
+      // 4. Cloudflare Workers AI Image Generator Endpoint (Listens to exact paths)
+      if (
+        url.pathname === "/api/generate-image" ||
+        url.pathname === "/api/generate/image" ||
+        url.pathname === "/ai/image" ||
+        url.pathname === "/generate-image"
+      ) {
+        if (request.method !== "POST") {
+          return json({ error: `Method ${request.method} Not Allowed for ${url.pathname}. Use POST.` }, 405);
+        }
+
         const { prompt, num_steps = 4 } = (await request.json().catch(() => ({}))) as any;
 
         if (!prompt) {
@@ -107,17 +114,36 @@ export default {
 
         // If using Cloudflare AI Binding
         if (env.AI) {
-          const response = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
-            prompt,
-            num_steps: Math.min(8, Number(num_steps) || 4),
-          });
+          try {
+            const aiResult: any = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
+              prompt,
+              num_steps: Math.min(8, Number(num_steps) || 4),
+            });
 
-          return new Response(response, {
-            headers: {
-              "Content-Type": "image/jpeg",
-              ...CORS_HEADERS,
-            },
-          });
+            let base64Image = "";
+            if (aiResult instanceof ArrayBuffer || ArrayBuffer.isView(aiResult)) {
+              const bytes = new Uint8Array(aiResult as ArrayBuffer);
+              let binary = "";
+              for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+              }
+              base64Image = btoa(binary);
+            } else if (aiResult && typeof aiResult === "object" && aiResult.image) {
+              base64Image = aiResult.image;
+            } else if (typeof aiResult === "string") {
+              base64Image = aiResult;
+            }
+
+            if (!base64Image) {
+              return json({ error: "Failed to generate image from AI binding" }, 500);
+            }
+
+            return json({
+              image: `data:image/jpeg;base64,${base64Image}`,
+            });
+          } catch (aiErr: any) {
+            return json({ error: `AI Binding Error: ${aiErr.message || "Unknown error"}` }, 500);
+          }
         }
 
         // Fallback: Using Cloudflare REST API via Account ID & Token
@@ -133,20 +159,29 @@ export default {
           });
 
           if (!cfRes.ok) {
-            const err = await cfRes.text();
-            return json({ error: `Cloudflare AI returned ${cfRes.status}: ${err}` }, 502);
+            const errText = await cfRes.text();
+            return json({ error: `Cloudflare AI API returned ${cfRes.status}: ${errText}` }, 502);
           }
 
           const imgBuffer = await cfRes.arrayBuffer();
-          return new Response(imgBuffer, {
-            headers: {
-              "Content-Type": "image/jpeg",
-              ...CORS_HEADERS,
-            },
+          const bytes = new Uint8Array(imgBuffer);
+          let binary = "";
+          for (let i = 0; i < bytes.byteLength; i++) {
+            binary += String.fromCharCode(bytes[i]);
+          }
+          const base64Image = btoa(binary);
+
+          return json({
+            image: `data:image/jpeg;base64,${base64Image}`,
           });
         }
 
-        return json({ error: "Cloudflare AI credentials not configured" }, 500);
+        return json({ error: "Cloudflare AI credentials not configured in Worker environment" }, 500);
+      }
+
+      // If method is not handled for API routes, return 405 Method Not Allowed explicitly
+      if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/ai/")) {
+        return json({ error: `Method ${request.method} Not Allowed for ${url.pathname}` }, 405);
       }
 
       // 404 Route Not Found
