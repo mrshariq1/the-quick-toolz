@@ -132,6 +132,7 @@ const handleFluxImage = async (req: Request, res: Response) => {
 
 router.post("/ai/image", handleFluxImage);
 router.post("/gemini/image", handleFluxImage);
+router.post("/generate-image", handleFluxImage);
 
 // Photo Enhancement endpoint
 const ENHANCE_PROMPTS: Record<string, string> = {
