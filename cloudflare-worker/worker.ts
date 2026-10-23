@@ -95,7 +95,7 @@ export default {
         });
       }
 
-      // 4. Cloudflare Workers AI Image Generator Endpoint (Listens to exact paths)
+      // 4. Cloudflare Workers AI Image Generator Endpoint
       if (
         url.pathname === "/api/generate-image" ||
         url.pathname === "/api/generate/image" ||
@@ -106,18 +106,18 @@ export default {
           return json({ error: `Method ${request.method} Not Allowed for ${url.pathname}. Use POST.` }, 405);
         }
 
-        const { prompt, num_steps = 4 } = (await request.json().catch(() => ({}))) as any;
+        const { prompt } = (await request.json().catch(() => ({}))) as any;
 
         if (!prompt) {
           return json({ error: "Prompt is required" }, 400);
         }
 
-        // If using Cloudflare AI Binding
+        // FIXED: Using 'steps' instead of 'num_steps' for Cloudflare AI Binding
         if (env.AI) {
           try {
             const aiResult: any = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
               prompt,
-              num_steps: Math.min(8, Number(num_steps) || 4),
+              steps: 4, // Correct parameter name
             });
 
             let base64Image = "";
@@ -155,7 +155,7 @@ export default {
               Authorization: `Bearer ${env.CLOUDFLARE_API_TOKEN}`,
               "Content-Type": "application/json",
             },
-            body: JSON.stringify({ prompt, num_steps: 4 }),
+            body: JSON.stringify({ prompt, steps: 4 }), // FIXED: steps instead of num_steps
           });
 
           if (!cfRes.ok) {
@@ -179,12 +179,10 @@ export default {
         return json({ error: "Cloudflare AI credentials not configured in Worker environment" }, 500);
       }
 
-      // If method is not handled for API routes, return 405 Method Not Allowed explicitly
       if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/ai/")) {
         return json({ error: `Method ${request.method} Not Allowed for ${url.pathname}` }, 405);
       }
 
-      // 404 Route Not Found
       return json({ error: "Route not found" }, 404);
     } catch (err: any) {
       return json({ error: err.message || "Internal Worker Error" }, 500);
