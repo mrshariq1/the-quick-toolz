@@ -1,6 +1,3 @@
 name = "thequicktoolz-backend"
-main = "backend/src/index.js"
+main = "cloudflare-worker/worker.ts"
 compatibility_date = "2026-03-01"
-
-[vars]
-NODE_VERSION = "20.11.0"
