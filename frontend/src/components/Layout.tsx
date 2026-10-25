@@ -5,6 +5,7 @@ import { getUser, UserProfile } from "../lib/storage";
 import AuthModal from "./AuthModal";
 import CommandPalette from "./CommandPalette";
 import { Logo } from "./Logo";
+import MonetagAd from "./MonetagAd";
 
 import UserMenu from "./UserMenu";
 import { useAuth } from "../context/AuthContext";
@@ -381,6 +382,7 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col justify-between selection:bg-ember selection:text-white">
+      <MonetagAd />
       <Navbar onOpenAuth={() => setAuthOpen(true)} onOpenCmd={() => setCmdOpen(true)} />
       <main className="flex-1 w-full">
         <Outlet />
