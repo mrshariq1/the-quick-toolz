@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { post } from "../lib/api";
 import { ErrorText } from "../components/ui";
 import { getAiImageHistory, saveAiImage, GeneratedImageItem } from "../lib/storage";
+import AdsterraBanner from "../components/AdsterraBanner";
+import AdsterraDirectLink from "../components/AdsterraDirectLink";
 
 const STYLES = [
   { id: "natural", name: "Photorealistic", suffix: ", 8k photorealistic, high resolution, hyper-detailed, soft cinematic lighting" },
@@ -191,6 +193,16 @@ export function AiImage() {
           </button>
 
           <ErrorText>{err}</ErrorText>
+
+          {/* Adsterra Banner 300x250 */}
+          <div className="pt-2">
+            <AdsterraBanner />
+          </div>
+
+          {/* Adsterra Direct Link CTA */}
+          <div className="pt-1">
+            <AdsterraDirectLink label="✨ Explore Sponsored Partner Tools & Perks" className="w-full" />
+          </div>
         </form>
 
         {/* Artwork Canvas & Preview Area */}
