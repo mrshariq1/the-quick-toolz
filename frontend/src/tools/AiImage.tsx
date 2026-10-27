@@ -4,6 +4,7 @@ import { ErrorText } from "../components/ui";
 import { getAiImageHistory, saveAiImage, GeneratedImageItem } from "../lib/storage";
 import AdsterraBanner from "../components/AdsterraBanner";
 import AdsterraDirectLink from "../components/AdsterraDirectLink";
+import AdsterraNativeBanner from "../components/AdsterraNativeBanner";
 
 const STYLES = [
   { id: "natural", name: "Photorealistic", suffix: ", 8k photorealistic, high resolution, hyper-detailed, soft cinematic lighting" },
@@ -322,6 +323,11 @@ export function AiImage() {
           </div>
         </div>
       )}
+
+      {/* Adsterra Native Recommendations Banner */}
+      <div className="mt-8 border-t border-white/10 pt-4">
+        <AdsterraNativeBanner />
+      </div>
     </div>
   );
 }

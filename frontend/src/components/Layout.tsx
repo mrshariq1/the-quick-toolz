@@ -6,6 +6,7 @@ import AuthModal from "./AuthModal";
 import CommandPalette from "./CommandPalette";
 import { Logo } from "./Logo";
 import MonetagAd from "./MonetagAd";
+import AdsterraDirectLink from "./AdsterraDirectLink";
 
 import UserMenu from "./UserMenu";
 import { useAuth } from "../context/AuthContext";
@@ -57,6 +58,7 @@ function Navbar({ onOpenAuth, onOpenCmd }: { onOpenAuth: () => void; onOpenCmd: 
 
         {/* Search & Actions */}
         <div className="hidden sm:flex items-center gap-2.5">
+          <AdsterraDirectLink variant="badge" label="Partner Perks" />
           {/* Command Palette Trigger */}
           <button
             type="button"

@@ -9,6 +9,7 @@ import { getFavorites } from "../lib/storage";
 import { BLOG_POSTS } from "../lib/blogData";
 import SEO from "../components/SEO";
 import AdBanner from "../components/AdBanner";
+import AdsterraNativeBanner from "../components/AdsterraNativeBanner";
 
 export default function Home() {
   const [favoriteTools, setFavoriteTools] = useState<ToolDef[]>([]);
@@ -134,6 +135,11 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Adsterra Native Sponsored Recommendations */}
+      <div className="mx-auto max-w-5xl px-4 my-8">
+        <AdsterraNativeBanner />
+      </div>
 
       {/* 11. Frequently Asked Questions */}
       <Faq />
