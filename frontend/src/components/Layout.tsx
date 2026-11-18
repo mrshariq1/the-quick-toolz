@@ -5,8 +5,6 @@ import { getUser, UserProfile } from "../lib/storage";
 import AuthModal from "./AuthModal";
 import CommandPalette from "./CommandPalette";
 import { Logo } from "./Logo";
-import MonetagAd from "./MonetagAd";
-import AdsterraDirectLink from "./AdsterraDirectLink";
 
 import UserMenu from "./UserMenu";
 import { useAuth } from "../context/AuthContext";
@@ -58,7 +56,6 @@ function Navbar({ onOpenAuth, onOpenCmd }: { onOpenAuth: () => void; onOpenCmd: 
 
         {/* Search & Actions */}
         <div className="hidden sm:flex items-center gap-2.5">
-          <AdsterraDirectLink variant="badge" label="Partner Perks" />
           {/* Command Palette Trigger */}
           <button
             type="button"
@@ -384,7 +381,6 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col justify-between selection:bg-ember selection:text-white">
-      <MonetagAd />
       <Navbar onOpenAuth={() => setAuthOpen(true)} onOpenCmd={() => setCmdOpen(true)} />
       <main className="flex-1 w-full">
         <Outlet />

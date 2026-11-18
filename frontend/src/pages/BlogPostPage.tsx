@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getBlogPost } from "../lib/blogData";
 import { TOOLS, byId, ToolDef } from "../tools/index";
-import AdBanner from "../components/AdBanner";
 
 export default function BlogPostPage() {
   const { slug } = useParams();
@@ -120,8 +119,6 @@ export default function BlogPostPage() {
         ))}
       </div>
 
-      {/* Google AdSense Placement */}
-      <AdBanner slot="9876543210" className="mt-10" />
 
       {/* Interactive Tools Mentioned in this Guide */}
       {relatedTools.length > 0 && (

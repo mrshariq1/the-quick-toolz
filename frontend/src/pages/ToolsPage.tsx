@@ -2,7 +2,6 @@ import React, { Suspense, useState, useEffect } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { TOOLS, CATS, byId, ToolDef } from "../tools/index";
 import { isFavorite, toggleFavorite, addRecent, getFavorites } from "../lib/storage";
-import AdBanner from "../components/AdBanner";
 import SEO from "../components/SEO";
 
 const Badge: React.FC<{ where: "browser" | "server" }> = ({ where }) => (
@@ -171,8 +170,6 @@ function Detail({ cur }: { cur: ToolDef }) {
             </Suspense>
           </div>
 
-          {/* AdSense Placement Slot */}
-          <AdBanner slot="1234567890" className="mt-8" />
         </div>
 
         {/* Related tools */}
